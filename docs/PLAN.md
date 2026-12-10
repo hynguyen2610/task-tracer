@@ -1,6 +1,6 @@
 # Plan
 
-Last updated: 2026-12-10 · Progress: 0/12 steps done
+Last updated: 2026-12-10 · Progress: 2/12 steps done
 
 Steps per work package of the [roadmap](ROADMAP.md). Status values: `todo`, `doing`, `blocked`,
 `done`, `dropped`. A step is `done` only with evidence (command and result, commit, PR or file).
@@ -11,8 +11,8 @@ Exit gate: checklist ticked with screenshots 320/390/1280; e2e overflow test gre
 
 | ID | Step | Status | Evidence / notes |
 | --- | --- | --- | --- |
-| WP0.1 | Audit phone view against the mobile-web-app checklist; findings table with before screenshots | todo | |
-| WP0.2 | Viewport, no page zoom, iOS input-zoom fix (16 px inputs), safe-area insets | todo | |
+| WP0.1 | Audit phone view against the mobile-web-app checklist; findings table with before screenshots | done | Findings and before screenshots: [mobile-audit](mobile-audit/README.md) (8 findings; Playwright measurements at 320/390/1280) |
+| WP0.2 | Viewport, no page zoom, iOS input-zoom fix (16 px inputs), safe-area insets | done | SPEC 14.2; zoom blocked everywhere (user decision 2026-12-10); safe areas already in place (audit). vitest 120/120, tsc, eslint, e2e phone 21/21 + chromium green |
 | WP0.3 | No sideways drag down to 320 px; long text wraps; e2e overflow test 320–1280 | todo | |
 | WP0.4 | Touch targets ≥ 44 px, sheets with focus trap / Escape / focus return, keyboard-safe forms | todo | |
 | WP0.5 | Standalone mode polish (status bar, no rubber-band, overscroll) and after screenshots | todo | |
@@ -34,7 +34,8 @@ flowchart LR
     classDef blocked fill:#ffcdd2,stroke:#e53935,color:#b71c1c
     classDef done fill:#c8e6c9,stroke:#43a047,color:#1b5e20
     classDef dropped fill:#f5f5f5,stroke:#9e9e9e,color:#757575,stroke-dasharray:4 3
-    class WP0_1,WP0_2,WP0_3,WP0_4,WP0_5,WP0_6 todo
+    class WP0_3,WP0_4,WP0_5,WP0_6 todo
+    class WP0_1,WP0_2 done
     %% status:end
 ```
 

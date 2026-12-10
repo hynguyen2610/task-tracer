@@ -9,6 +9,18 @@
   body {
     @apply bg-page text-fg-strong font-sans;
   }
+  /* No pinch or double-tap zoom of the page (docs/SPEC.md 14.2). */
+  html {
+    touch-action: pan-x pan-y;
+  }
+  /* iOS zooms into a focused field with text under 16px. */
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: max(16px, 1em);
+    }
+  }
   h1,
   h2,
   h3 {

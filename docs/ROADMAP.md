@@ -8,7 +8,7 @@ the report. Steps are in [PLAN.md](PLAN.md); behaviour is specified in [SPEC.md]
 
 | ID | Work package | Outcome | Exit gate | Depends on | Status |
 | --- | --- | --- | --- | --- | --- |
-| WP0 | Mobile web app standard | Phone view passes the mobile-web-app checklist (shell, safe areas, no zoom, 320 px, touch targets, sheets, standalone) | Checklist ticked with screenshots 320/390/1280; e2e overflow test green; real-phone check by the user | - | todo |
+| WP0 | Mobile web app standard | Phone view passes the mobile-web-app checklist (shell, safe areas, no zoom, 320 px, touch targets, sheets, standalone) | Checklist ticked with screenshots 320/390/1280; e2e overflow test green; real-phone check by the user | - | doing |
 | WP1 | Next-day plan from In progress | Report's "Next Planned tasks" lists the In progress tasks automatically, or the Pending and Todo tasks when none is In progress, editable before copying | Unit + e2e tests green; SPEC 8 updated | - | todo |
 | WP2 | Ticket ids upper-case in report | `abc-1234` in a task or plan shows as `ABC-1234` (and links) in the report | Unit tests green for mixed-case ids; SPEC 8.5 updated | - | todo |
 
@@ -24,7 +24,8 @@ flowchart LR
     classDef blocked fill:#ffcdd2,stroke:#e53935,color:#b71c1c
     classDef done fill:#c8e6c9,stroke:#43a047,color:#1b5e20
     classDef dropped fill:#f5f5f5,stroke:#9e9e9e,color:#757575,stroke-dasharray:4 3
-    class WP0,WP1,WP2 todo
+    class WP1,WP2 todo
+    class WP0 doing
     %% status:end
 ```
 

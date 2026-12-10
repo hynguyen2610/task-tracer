@@ -269,3 +269,16 @@ test("statistics open from the bottom bar and a tap on the timeline shows the de
   await page.getByRole("button", { name: "Tasks", exact: true }).tap();
   await expect(card(page, title)).toBeVisible();
 });
+
+test("the page can't be zoomed and fields don't make iOS zoom in", async ({ page }) => {
+  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute("content", /maximum-scale=1, user-scalable=no/);
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).touchAction)).toBe("pan-x pan-y");
+  await page.getByRole("button", { name: "Add task" }).tap();
+  const size = await page.getByPlaceholder("New task title...").evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+  expect(size).toBeGreaterThanOrEqual(16);
+  expect(await page.evaluate(() => {
+    const e = new Event("gesturestart", { cancelable: true });
+    document.dispatchEvent(e);
+    return e.defaultPrevented;
+  })).toBe(true);
+});

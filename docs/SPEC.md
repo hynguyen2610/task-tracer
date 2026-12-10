@@ -615,6 +615,17 @@ card layout above, unchanged.
     tabs, with "Copied" or the copy error shown just above it.
 - **Backup:** the same content as the dialog (10.3) under the header.
 
+### 14.2 No page zoom
+
+The app behaves like a native app: the page can't be pinch- or double-tap
+zoomed anywhere, on any screen width (decided 2026-12-10, accepting that
+low-vision users rely on the phone's text-size setting instead). The
+viewport sets `maximum-scale=1, user-scalable=no`; `touch-action: pan-x
+pan-y` stops double-tap zoom; iOS's own `gesturestart`/`gesturechange`
+events are cancelled. On touch screens every field has at least 16px text,
+so iOS doesn't zoom into a focused field. Text still follows the device's
+text-size setting.
+
 ## 15. Themes
 
 Five themes, picked by hand; nothing switches on its own (not by the

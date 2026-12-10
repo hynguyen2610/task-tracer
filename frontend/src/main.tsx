@@ -10,8 +10,10 @@ import '@fontsource-variable/jetbrains-mono'
 import '@fontsource-variable/nunito'
 import { applyTheme, savedTheme } from './theme/themes'
 import App from './App.tsx'
+import { blockPageZoom } from './utils/blockZoom'
 
 applyTheme(savedTheme())
+blockPageZoom()
 
 // Installable, offline web app (docs/SPEC.md 13). Not in the desktop app:
 // its files come with the app, and a cached copy would hide updates.
