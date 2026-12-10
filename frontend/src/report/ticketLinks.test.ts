@@ -27,7 +27,7 @@ describe("ticketFinder", () => {
     expect(found.map((t) => [t.id, t.label, t.url])).toEqual([
       ["ABC-12", "#ABC-12", "https://acme.atlassian.net/browse/ABC-12"],
       ["#9257", "#9257", "https://redmine.example.com/issues/9257"],
-      ["abc-3", "#abc-3", "https://acme.atlassian.net/browse/abc-3"],
+      ["ABC-3", "#ABC-3", "https://acme.atlassian.net/browse/ABC-3"],
     ]);
   });
 
@@ -49,6 +49,14 @@ describe("ticketFinder", () => {
   it("prefers the longer prefix", () => {
     const f = find("AB- https://a/{id}\nAB-X- https://b/{id}");
     expect(f("AB-X-5 AB-6").map((t) => t.url)).toEqual(["https://b/AB-X-5", "https://a/AB-6"]);
+  });
+
+  it("shows ids in capitals however they were typed, and leaves ids without a rule alone", () => {
+    const found = find(JIRA)("abc-1234, Abc-7 and xyz-9");
+    expect(found.map((t) => [t.id, t.label])).toEqual([
+      ["ABC-1234", "#ABC-1234"],
+      ["ABC-7", "#ABC-7"],
+    ]);
   });
 
   it("finds nothing without rules", () => {
@@ -116,6 +124,25 @@ describe("report with ticket links", () => {
     expect(text).toContain("      - Continue with #ABC-12");
     expect(text).toContain("   Blocked by #ABC-9 <urgent>");
     expect(text).not.toContain("http");
+  });
+
+  it("shows lowercase ids in capitals in the HTML and the plain text", () => {
+    const lower = { ...settings, nextPlanned: "Monday:\n- Continue with abc-12", issues: "None" };
+    const tasks = [{ ...task("abc-12 Analyze the mapping"), statusNote: "waiting on Abc-7" }];
+    const html = buildReportHtml(lower, tasks, date);
+    expect(html).toContain(`Task ${link("ABC-12")}: Analyze the mapping`);
+    expect(html).toContain(`(waiting on ${link("ABC-7")})`);
+    expect(html).toContain(`Continue with ${link("ABC-12")}`);
+    const text = buildReportText(lower, tasks, date);
+    expect(text).toContain("   o Task #ABC-12: Analyze the mapping");
+    expect(text).toContain("      - Continue with #ABC-12");
+    expect(text).not.toMatch(/#abc-|#Abc-/);
+  });
+
+  it("is unchanged without rules, even in lower case", () => {
+    const html = buildReportHtml({ ...settings, ticketLinks: "" }, [task("abc-12 Analyze")], date);
+    expect(html).toContain("Task #1: abc-12 Analyze");
+    expect(html).not.toContain("<a ");
   });
 
   it("is unchanged without rules", () => {

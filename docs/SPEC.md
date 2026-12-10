@@ -321,7 +321,10 @@ ABC- https://yourcompany.atlassian.net/browse/{id}
 - Every id anywhere in the email (task titles and status notes, greeting,
   intro, next planned tasks, issues, signature) is shown with `#` before it:
   `MAIL-1234` becomes `#MAIL-1234`. A `#` already typed before the id is
-  kept, not doubled. In the HTML version the `#` and id together are the
+  kept, not doubled. The id is shown, and put in the link, in capitals
+  however it was typed: `abc-1234` becomes `#ABC-1234`. Text that only
+  looks like an id, with no rule for its prefix, is left as typed.
+  In the HTML version the `#` and id together are the
   link; the plain-text version shows them without a link.
 - A task title starting with an id, optionally followed by `:` or `-`, is
   headed by that id (8.2).

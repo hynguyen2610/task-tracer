@@ -7,7 +7,7 @@ export interface TicketRule {
 }
 
 export interface TicketMatch {
-  /** As written, without a "#" before it, e.g. "ABC-123". */
+  /** In capitals, without a "#" before it, e.g. "ABC-123" for "abc-123". */
   id: string;
   /** What the email shows: the id with "#" before it, e.g. "#ABC-123". */
   label: string;
@@ -69,14 +69,16 @@ export function ticketFinder(rules: TicketRule[]): (text: string) => TicketMatch
     for (const m of text.matchAll(new RegExp(pattern, "giu"))) {
       const i = sorted.findIndex((_, k) => m[1 + 2 * k] !== undefined);
       const num = m[2 + 2 * i];
+      // Shown and linked in capitals, however it was typed: "abc-12" -> "ABC-12".
+      const id = m[0].toUpperCase();
       const url = sorted[i].url
-        .replace(/\{id\}/g, encodeURIComponent(m[0]))
+        .replace(/\{id\}/g, encodeURIComponent(id))
         .replace(/\{num\}/g, num);
       // A "#" typed before the id is part of the match, so it isn't doubled.
       const hashed = m.index! > 0 && text[m.index! - 1] === "#";
       found.push({
-        id: m[0],
-        label: m[0].startsWith("#") ? m[0] : `#${m[0]}`,
+        id,
+        label: id.startsWith("#") ? id : `#${id}`,
         url,
         index: hashed ? m.index! - 1 : m.index!,
         end: m.index! + m[0].length,

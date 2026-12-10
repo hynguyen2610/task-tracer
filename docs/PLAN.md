@@ -1,6 +1,6 @@
 # Plan
 
-Last updated: 2026-12-10 · Progress: 8/12 steps done
+Last updated: 2026-12-10 · Progress: 11/12 steps done
 
 Steps per work package of the [roadmap](ROADMAP.md). Status values: `todo`, `doing`, `blocked`,
 `done`, `dropped`. A step is `done` only with evidence (command and result, commit, PR or file).
@@ -38,29 +38,5 @@ flowchart LR
     classDef dropped fill:#f5f5f5,stroke:#9e9e9e,color:#757575,stroke-dasharray:4 3
     class WP0_6 todo
     class WP0_1,WP0_2,WP0_3,WP0_4,WP0_5 done
-    %% status:end
-```
-
-## WP2 · Ticket ids upper-case in report
-
-Exit gate: unit tests green for mixed-case ids; SPEC 8.5 updated.
-
-| ID | Step | Status | Evidence / notes |
-| --- | --- | --- | --- |
-| WP2.1 | Spec in SPEC 8.5: ticket prefix matched case-insensitively, shown upper-case | todo | |
-| WP2.2 | Case-insensitive match and upper-case label/link in `ticketLinks.ts`; unit tests | todo | |
-| WP2.3 | Upper-case configured ids also in the plain-text copy; ids without a rule stay as typed | todo | |
-
-```mermaid
-flowchart LR
-    WP2_1["WP2.1 · Spec"] --> WP2_2["WP2.2 · Matcher + tests"] --> WP2_3["WP2.3 · Plain text & no rules"]
-
-    %% status:start
-    classDef todo fill:#eceff1,stroke:#90a4ae,color:#263238
-    classDef doing fill:#bbdefb,stroke:#1e88e5,color:#0d47a1
-    classDef blocked fill:#ffcdd2,stroke:#e53935,color:#b71c1c
-    classDef done fill:#c8e6c9,stroke:#43a047,color:#1b5e20
-    classDef dropped fill:#f5f5f5,stroke:#9e9e9e,color:#757575,stroke-dasharray:4 3
-    class WP2_1,WP2_2,WP2_3 todo
     %% status:end
 ```
