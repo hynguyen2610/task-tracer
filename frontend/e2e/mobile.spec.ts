@@ -298,3 +298,38 @@ test("nothing scrolls sideways from 320 to 1280 px, even with very long text", a
     }
   }
 });
+
+test("small controls have a tap area of at least 44 px", async ({ page }) => {
+  const hit = (name: string) =>
+    page.getByRole("button", { name }).first().evaluate((e) => {
+      const s = getComputedStyle(e, "::after");
+      return Math.min(parseFloat(s.width), parseFloat(s.height));
+    });
+  for (const name of ["Status: Todo", "Task actions"]) expect(await hit(name)).toBeGreaterThanOrEqual(44);
+  for (const name of ["hh:mm", "Decimal"]) {
+    const box = (await page.getByRole("button", { name, exact: true }).boundingBox())!;
+    expect(box.height).toBeGreaterThanOrEqual(40);
+  }
+});
+
+test("sheets and pages keep focus inside and give it back on close", async ({ page }) => {
+  const opener = page.getByRole("button", { name: "Settings" });
+  await opener.focus();
+  await opener.press("Enter");
+  const sheet = page.getByRole("dialog", { name: "Settings" });
+  await expect(sheet).toBeVisible();
+  for (let i = 0; i < 15; i++) {
+    await page.keyboard.press("Tab");
+    expect(await sheet.evaluate((d) => d.contains(document.activeElement))).toBe(true);
+  }
+  await page.keyboard.press("Escape");
+  await expect(sheet).toHaveCount(0);
+  await expect(opener).toBeFocused();
+
+  const menu = page.getByRole("button", { name: "Task actions" }).first();
+  await menu.focus();
+  await menu.press("Enter");
+  await expect(page.getByRole("menuitem", { name: "Edit task" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+});

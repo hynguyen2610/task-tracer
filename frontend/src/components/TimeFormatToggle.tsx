@@ -25,7 +25,7 @@ export default function TimeFormatToggle({ value, onChange }: TimeFormatTogglePr
           title={option.title}
           aria-pressed={value === option.value}
           onClick={() => onChange(option.value)}
-          className={`px-3 py-1.5 transition ${
+          className={`min-h-10 px-3 py-1.5 transition ${
             value === option.value
               ? "bg-selected text-on-color"
               : "bg-surface text-fg-soft hover:bg-fill"

@@ -24,6 +24,13 @@ interface ActionMenuProps {
 export default function ActionMenu({ label, trigger, actions, className = "" }: ActionMenuProps) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLUListElement>(null);
+
+  // Focus the first action on open; Escape puts focus back on the button.
+  useEffect(() => {
+    if (open) menu.current?.querySelector<HTMLElement>("[role=menuitem]")?.focus();
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -31,7 +38,10 @@ export default function ActionMenu({ label, trigger, actions, className = "" }: 
       if (!root.current?.contains(e.target as Node)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        button.current?.focus();
+      }
     };
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
@@ -44,6 +54,7 @@ export default function ActionMenu({ label, trigger, actions, className = "" }: 
   return (
     <div ref={root} className="relative">
       <button
+        ref={button}
         onClick={() => setOpen((o) => !o)}
         aria-label={label}
         aria-haspopup="menu"
@@ -54,6 +65,7 @@ export default function ActionMenu({ label, trigger, actions, className = "" }: 
       </button>
       {open && (
         <ul
+          ref={menu}
           role="menu"
           aria-label={label}
           className="absolute right-0 top-full z-40 mt-1 min-w-[12rem] overflow-hidden rounded-xl border bg-surface py-1 shadow-lg"

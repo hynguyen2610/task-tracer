@@ -1,6 +1,7 @@
 import { useEffect, useId, type ReactNode } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useBackClose } from "../../hooks/useBackClose";
+import { useDialogFocus } from "../../hooks/useDialogFocus";
 
 interface FullScreenPageProps {
   title: string;
@@ -19,6 +20,7 @@ interface FullScreenPageProps {
 export default function FullScreenPage({ title, onClose, header, footer, children }: FullScreenPageProps) {
   const close = useBackClose(onClose);
   const titleId = useId();
+  const dialog = useDialogFocus<HTMLDivElement>();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -36,7 +38,9 @@ export default function FullScreenPage({ title, onClose, header, footer, childre
 
   return (
     <div
+      ref={dialog}
       role="dialog"
+      tabIndex={-1}
       aria-modal="true"
       aria-labelledby={titleId}
       className="fixed inset-0 z-50 flex flex-col bg-surface"

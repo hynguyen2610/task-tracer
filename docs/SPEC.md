@@ -626,6 +626,19 @@ events are cancelled. On touch screens every field has at least 16px text,
 so iOS doesn't zoom into a focused field. Text still follows the device's
 text-size setting.
 
+### 14.3 Touch and focus
+
+- Every control can be tapped in an area of at least 44×44px (40px high for
+  the time format switch and calendar days); smaller-looking controls (status
+  chip, drag handle, card menu, month arrows) get an invisible tap area
+  around them.
+- Buttons react to a press (slightly smaller and darker), except when the
+  phone asks for less motion.
+- Sheets and full-screen pages are modal: focus moves into them on open,
+  Tab wraps inside them, and focus returns to the control that opened them
+  on close. The card menu focuses its first action and Escape returns focus
+  to the ⋯ button.
+
 ## 15. Themes
 
 Five themes, picked by hand; nothing switches on its own (not by the

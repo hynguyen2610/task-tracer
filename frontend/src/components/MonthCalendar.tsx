@@ -42,7 +42,7 @@ export default function MonthCalendar({
         <button
           onClick={() => onMonthChange(new Date(year, m - 1, 1))}
           aria-label="Previous month"
-          className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-fill"
+          className="hit-area w-8 h-8 flex items-center justify-center rounded-full hover:bg-fill"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -53,7 +53,7 @@ export default function MonthCalendar({
           onClick={() => onMonthChange(new Date(year, m + 1, 1))}
           aria-label="Next month"
           disabled={isCurrentMonth}
-          className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-fill disabled:opacity-30 disabled:hover:bg-transparent"
+          className="hit-area w-8 h-8 flex items-center justify-center rounded-full hover:bg-fill disabled:opacity-30 disabled:hover:bg-transparent"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
@@ -86,7 +86,7 @@ export default function MonthCalendar({
               aria-current={isToday ? "date" : undefined}
               aria-label={`${label}${hasWork ? ", has tracked work" : ""}`}
               data-day={key}
-              className={`relative h-9 rounded-lg transition disabled:text-fg-ghost ${
+              className={`relative h-10 rounded-lg transition disabled:text-fg-ghost ${
                 isSelected
                   ? "bg-accent text-on-color font-semibold"
                   : isToday

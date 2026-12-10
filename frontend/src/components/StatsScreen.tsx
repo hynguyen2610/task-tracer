@@ -113,7 +113,7 @@ export default function StatsScreen({ tasks, onBack }: StatsScreenProps) {
         <button
           onClick={() => setEditingWorkday(true)}
           title="Set working hours and lunch; breaks only count inside them"
-          className="ml-auto flex items-center gap-2 px-3 py-1.5 rounded-lg border border-line text-sm text-fg hover:bg-fill"
+          className="hit-area ml-auto flex items-center gap-2 px-3 py-1.5 rounded-lg border border-line text-sm text-fg hover:bg-fill"
         >
           <Clock className="h-4 w-4" />
           Workday hours

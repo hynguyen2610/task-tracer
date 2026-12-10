@@ -76,7 +76,7 @@ export default function TaskCard({
           <span
             {...drag.dragHandleProps}
             aria-label="Drag to reorder"
-            className="-ml-1 flex h-8 w-6 flex-shrink-0 items-center justify-center text-fg-faint"
+            className="hit-area -ml-1 flex h-8 w-6 flex-shrink-0 items-center justify-center text-fg-faint"
           >
             <GripVertical size={18} />
           </span>
@@ -88,7 +88,7 @@ export default function TaskCard({
           <ActionMenu
             label="Task actions"
             trigger={<MoreVertical size={20} />}
-            className="-mr-1 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-fg-muted hover:bg-scrim/5"
+            className="hit-area -mr-1 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-fg-muted hover:bg-scrim/5"
             actions={[
               { label: "Edit task", icon: <Edit2 size={18} />, onSelect: startEditing },
               { label: "Delete task", icon: <Trash2 size={18} />, danger: true, onSelect: onDelete },
@@ -111,7 +111,7 @@ export default function TaskCard({
       ) : (
         <>
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
-            <button onClick={onPickStatus} aria-label={`Status: ${task.status}`} className={chip}>
+            <button onClick={onPickStatus} aria-label={`Status: ${task.status}`} className={`hit-area ${chip}`}>
               {task.status}
               <ChevronDown size={14} />
             </button>

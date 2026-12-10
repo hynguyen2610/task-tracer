@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { X } from "lucide-react";
+import { useDialogFocus } from "../../hooks/useDialogFocus";
 
 interface BottomSheetProps {
   title: string;
@@ -31,6 +32,7 @@ function useKeyboardInset(): number {
 /** A panel that slides up from the bottom of a phone screen, over a dimmed page. */
 export default function BottomSheet({ title, onClose, children }: BottomSheetProps) {
   const keyboard = useKeyboardInset();
+  const dialog = useDialogFocus<HTMLDivElement>();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -43,7 +45,9 @@ export default function BottomSheet({ title, onClose, children }: BottomSheetPro
   return (
     <div className="fixed inset-0 z-50 bg-scrim/40 flex items-end" style={{ bottom: keyboard }} onClick={onClose}>
       <div
+        ref={dialog}
         role="dialog"
+        tabIndex={-1}
         aria-modal="true"
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
@@ -55,7 +59,7 @@ export default function BottomSheet({ title, onClose, children }: BottomSheetPro
           <button
             onClick={onClose}
             aria-label="Close"
-            className="w-10 h-10 -mr-2 flex items-center justify-center rounded-full text-fg-muted hover:bg-fill"
+            className="w-11 h-11 -mr-2 flex items-center justify-center rounded-full text-fg-muted hover:bg-fill"
           >
             <X size={20} />
           </button>
