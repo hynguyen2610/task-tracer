@@ -1,6 +1,6 @@
 # Plan
 
-Last updated: 2026-12-10 · Progress: 4/12 steps done
+Last updated: 2026-12-10 · Progress: 5/12 steps done
 
 Steps per work package of the [roadmap](ROADMAP.md). Status values: `todo`, `doing`, `blocked`,
 `done`, `dropped`. A step is `done` only with evidence (command and result, commit, PR or file).
@@ -15,8 +15,8 @@ Exit gate: checklist ticked with screenshots 320/390/1280; e2e overflow test gre
 | WP0.2 | Viewport, no page zoom, iOS input-zoom fix (16 px inputs), safe-area insets | done | SPEC 14.2; zoom blocked everywhere (user decision 2026-12-10); safe areas already in place (audit). vitest 120/120, tsc, eslint, e2e phone 21/21 + chromium green |
 | WP0.3 | No sideways drag down to 320 px; long text wraps; e2e overflow test 320–1280 | done | e2e "nothing scrolls sideways from 320 to 1280 px" (tasks, stats, report; 60-char word + long URL) passes; no fix needed |
 | WP0.4 | Touch targets ≥ 44 px, sheets with focus trap / Escape / focus return, keyboard-safe forms | done | SPEC 14.3; `useDialogFocus`, `.hit-area`, press feedback; e2e phone 24/24, chromium green, vitest 120/120 |
-| WP0.5 | Standalone mode polish (status bar, no rubber-band, overscroll) and after screenshots | todo | |
-| WP0.6 | Real phone check by the user (Safari tab and home-screen app) | todo | |
+| WP0.5 | Standalone mode polish (status bar, no rubber-band, overscroll) and after screenshots | done | `overscroll-behavior: none` (SPEC 14.2); after screenshots and results in [mobile-audit](mobile-audit/README.md#after-wp02wp05) |
+| WP0.6 | Real phone check by the user (Safari tab and home-screen app) | todo | Awaits the user: Safari tab and home-screen app (remove and re-add the icon); try pinch, double-tap, tapping into fields, sheets, bounce at the top and bottom |
 
 ```mermaid
 flowchart LR
@@ -34,8 +34,8 @@ flowchart LR
     classDef blocked fill:#ffcdd2,stroke:#e53935,color:#b71c1c
     classDef done fill:#c8e6c9,stroke:#43a047,color:#1b5e20
     classDef dropped fill:#f5f5f5,stroke:#9e9e9e,color:#757575,stroke-dasharray:4 3
-    class WP0_5,WP0_6 todo
-    class WP0_1,WP0_2,WP0_3,WP0_4 done
+    class WP0_6 todo
+    class WP0_1,WP0_2,WP0_3,WP0_4,WP0_5 done
     %% status:end
 ```
 

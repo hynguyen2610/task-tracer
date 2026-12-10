@@ -624,7 +624,9 @@ viewport sets `maximum-scale=1, user-scalable=no`; `touch-action: pan-x
 pan-y` stops double-tap zoom; iOS's own `gesturestart`/`gesturechange`
 events are cancelled. On touch screens every field has at least 16px text,
 so iOS doesn't zoom into a focused field. Text still follows the device's
-text-size setting.
+text-size setting. The page doesn't bounce or pull to refresh at its top
+and bottom (`overscroll-behavior: none`), so nothing shows behind the fixed
+bars in the home-screen app.
 
 ### 14.3 Touch and focus
 

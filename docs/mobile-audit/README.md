@@ -30,3 +30,14 @@ Not applicable: sidebar at `lg` (the app's desktop layout is a single-column pag
 "Me" tab and sign-out (no accounts); growing-list filters (one person's task list; revisit if lists get long).
 Decision for WP0.2, to confirm with the user: blocking page zoom is an accessibility trade-off; the
 standard blocks it, and the user asked for the standard.
+
+## After (WP0.2–WP0.5)
+
+Screenshots: `after-<width>-<screen>.png`. Same measurements: no sideways scroll at any width,
+`touch-action: pan-x pan-y`, no field under 16 px on touch screens. Findings 1–8 are fixed. The
+probe still lists the status chip, drag handle, card menu, month arrows and Workday hours by their
+visible size; each has a 44 px tap area (`.hit-area`, checked by the e2e test). Calendar days are
+40 px high, which the standard allows in dense grids.
+
+Seen while checking, not fixed: the Statistics screen has a second `h1` ("Statistics") below
+"Task Tracker", where the standard asks for one per page.

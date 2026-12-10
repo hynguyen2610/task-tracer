@@ -13,6 +13,12 @@
   html {
     touch-action: pan-x pan-y;
   }
+  /* No rubber-band bounce or pull-to-refresh showing behind the fixed bars
+     in the home-screen app (docs/SPEC.md 14.2). */
+  html,
+  body {
+    overscroll-behavior: none;
+  }
   /* Press feedback on every button-like control (docs/SPEC.md 14.3). */
   :is(button, [role="button"], summary):not(:disabled):active {
     transform: scale(0.97);
