@@ -1,6 +1,6 @@
 # Plan
 
-Last updated: 2026-12-11 · Progress: 11/13 steps done
+Last updated: 2026-12-11 · Progress: 12/13 steps done
 
 Steps per work package of the [roadmap](ROADMAP.md). Status values: `todo`, `doing`, `blocked`,
 `done`, `dropped`. A step is `done` only with evidence (command and result, commit, PR or file).
@@ -19,7 +19,7 @@ Exit gate: checklist ticked with screenshots 320/390/1280; e2e overflow test gre
 | WP0.4 | Touch targets ≥ 44 px, sheets with focus trap / Escape / focus return, keyboard-safe forms | done | SPEC 14.3; `useDialogFocus`, `.hit-area`, press feedback; e2e phone 24/24, chromium green, vitest 120/120 |
 | WP0.5 | Standalone mode polish (status bar, no rubber-band, overscroll) and after screenshots | done | `overscroll-behavior: none` (SPEC 14.2); after screenshots and results in [mobile-audit](mobile-audit/README.md#after-wp02wp05) |
 | WP0.6 | Real phone check by the user (Safari tab and home-screen app) | todo | Awaits the user: Safari tab and home-screen app (remove and re-add the icon); try pinch, double-tap, tapping into fields, sheets, bounce at the top and bottom |
-| WP0.7 | One `h1` per page: Statistics heading below "Task Tracker" becomes an `h2` on phones; e2e checks one `h1` per screen | todo | Found in the WP0.5 after-check ([mobile-audit](mobile-audit/README.md#after-wp02wp05)) |
+| WP0.7 | One `h1` per page: Statistics heading below "Task Tracker" becomes an `h2` on phones; e2e checks one `h1` per screen | done | SPEC 14; Statistics is an `h2` on phones, `h1` on desktop; e2e \"exactly one main heading\"; vitest 126/126, e2e 73/73 |
 
 ```mermaid
 flowchart LR
@@ -39,7 +39,7 @@ flowchart LR
     classDef blocked fill:#ffcdd2,stroke:#e53935,color:#b71c1c
     classDef done fill:#c8e6c9,stroke:#43a047,color:#1b5e20
     classDef dropped fill:#f5f5f5,stroke:#9e9e9e,color:#757575,stroke-dasharray:4 3
-    class WP0_6,WP0_7 todo
-    class WP0_1,WP0_2,WP0_3,WP0_4,WP0_5 done
+    class WP0_6 todo
+    class WP0_1,WP0_2,WP0_3,WP0_4,WP0_5,WP0_7 done
     %% status:end
 ```

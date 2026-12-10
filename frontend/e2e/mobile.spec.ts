@@ -333,3 +333,10 @@ test("sheets and pages keep focus inside and give it back on close", async ({ pa
   await page.keyboard.press("Escape");
   await expect(menu).toBeFocused();
 });
+
+test("every phone screen has exactly one main heading", async ({ page }) => {
+  await expect(page.locator("h1")).toHaveCount(1);
+  await page.getByRole("button", { name: "Statistics" }).tap();
+  await expect(page.getByRole("heading", { name: "Statistics", level: 2 })).toBeVisible();
+  await expect(page.locator("h1")).toHaveCount(1);
+});

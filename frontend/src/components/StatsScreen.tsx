@@ -96,6 +96,8 @@ export default function StatsScreen({ tasks, onBack }: StatsScreenProps) {
   }).format(selected);
   const fmt = (ms: number) => formatMs(ms, timeFormat);
   const hasData = stats.span !== null || stats.entries.length > 0;
+  // Desktop shows Statistics as its own page (with Back); a phone shows it under its top bar.
+  const Heading = onBack ? "h1" : "h2";
 
   return (
     <div>
@@ -109,7 +111,8 @@ export default function StatsScreen({ tasks, onBack }: StatsScreenProps) {
             <ArrowLeft />
           </button>
         )}
-        <h1 className="text-2xl font-bold text-fg-strong">Statistics</h1>
+        {/* One h1 per page (docs/SPEC.md 14): on a phone the top bar's "Task Tracker" is it. */}
+        <Heading className="text-2xl font-bold text-fg-strong">Statistics</Heading>
         <button
           onClick={() => setEditingWorkday(true)}
           title="Set working hours and lunch; breaks only count inside them"

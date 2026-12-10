@@ -617,6 +617,10 @@ card layout above, unchanged.
   cover the screen instead of floating dialogs (14.1). The workday and task
   history dialogs are the same as on wide screens and fit the width.
 
+Every screen has exactly one main heading (`h1`): on a phone it is
+"Task Tracker" in the top bar, and screen titles such as "Statistics" are
+sub-headings under it.
+
 ### 14.1 Full-screen pages
 
 - **Header:** stays at the top: a 44 px **Back** button (←) and the title.
