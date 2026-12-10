@@ -335,6 +335,7 @@ test.describe("ETA and due date", () => {
     await row.getByLabel("Start date").fill(dateInput(inDays(-5)));
     await row.getByLabel("Due date").fill(dateInput(inDays(-2)));
     await row.getByRole("button", { name: "Save task" }).click();
+    await expect(row.getByRole("button", { name: "Edit task" })).toBeVisible();
     await row.locator("select").selectOption("In progress");
     const bar = row.getByRole("progressbar", { name: "Time to due date" });
     await expect(bar).toHaveAttribute("data-tone", "late");
@@ -353,6 +354,7 @@ test.describe("ETA and due date", () => {
     await row.getByLabel("Due date").fill(dateInput(due));
     await row.locator("input").nth(1).fill("01:30");
     await row.getByRole("button", { name: "Save task" }).click();
+    await expect(row.getByRole("button", { name: "Edit task" })).toBeVisible();
     await row.locator("select").selectOption("In progress");
 
     await page.getByRole("button", { name: "Daily report" }).click();
