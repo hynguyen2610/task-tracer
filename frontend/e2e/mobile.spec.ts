@@ -282,3 +282,19 @@ test("the page can't be zoomed and fields don't make iOS zoom in", async ({ page
     return e.defaultPrevented;
   })).toBe(true);
 });
+
+test("nothing scrolls sideways from 320 to 1280 px, even with very long text", async ({ page }) => {
+  await addTask(page, "A".repeat(60) + " https://example.com/" + "very-long-path/".repeat(8));
+  for (const width of [320, 390, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect.poll(() => sideways(page), { message: `tasks at ${width}` }).toBe(0);
+    if (width < 640) {
+      await page.getByRole("button", { name: "Statistics" }).tap();
+      await expect.poll(() => sideways(page), { message: `stats at ${width}` }).toBe(0);
+      await page.getByRole("button", { name: "Report" }).tap();
+      await expect.poll(() => sideways(page), { message: `report at ${width}` }).toBe(0);
+      await page.keyboard.press("Escape");
+      await page.getByRole("button", { name: "Tasks" }).tap();
+    }
+  }
+});
