@@ -9,6 +9,7 @@ import {
   formatReportDate,
   selectReportTasks,
   totalRoundedHours,
+  plannedFromTasks,
   withNextWeekday,
   type ReportSettings,
 } from "../report/dailyReport";
@@ -32,7 +33,10 @@ export default function ReportDialog({ tasks, onClose }: ReportDialogProps) {
   const [today] = useState(() => new Date());
   const [settings, setSettings] = useState<ReportSettings>(() => {
     const saved = loadReportSettings();
-    return { ...saved, nextPlanned: withNextWeekday(saved.nextPlanned, today) };
+    return {
+      ...saved,
+      nextPlanned: plannedFromTasks(tasks, today) ?? withNextWeekday(saved.nextPlanned, today),
+    };
   });
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const isPhone = useIsPhone();
@@ -129,11 +133,12 @@ export default function ReportDialog({ tasks, onClose }: ReportDialogProps) {
   );
   const dailyFields = (
     <>
-      <label className={labelClass}>
+      <label htmlFor="next-planned" className={labelClass}>
         Next planned tasks{" "}
         <span className="font-normal">(one per line, "-" for a sub-item)</span>
       </label>
       <textarea
+        id="next-planned"
         className={fieldClass}
         rows={4}
         value={settings.nextPlanned}

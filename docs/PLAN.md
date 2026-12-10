@@ -1,9 +1,11 @@
 # Plan
 
-Last updated: 2026-12-10 · Progress: 5/12 steps done
+Last updated: 2026-12-10 · Progress: 8/12 steps done
 
 Steps per work package of the [roadmap](ROADMAP.md). Status values: `todo`, `doing`, `blocked`,
 `done`, `dropped`. A step is `done` only with evidence (command and result, commit, PR or file).
+
+Finished work packages are in the [plan archive](PLAN-archive.md).
 
 ## WP0 · Mobile web app standard
 
@@ -36,30 +38,6 @@ flowchart LR
     classDef dropped fill:#f5f5f5,stroke:#9e9e9e,color:#757575,stroke-dasharray:4 3
     class WP0_6 todo
     class WP0_1,WP0_2,WP0_3,WP0_4,WP0_5 done
-    %% status:end
-```
-
-## WP1 · Next-day plan from In progress
-
-Exit gate: unit + e2e tests green; SPEC 8 updated.
-
-| ID | Step | Status | Evidence / notes |
-| --- | --- | --- | --- |
-| WP1.1 | Spec the rule in SPEC 8.1/8.2: In progress tasks fill the next-day plan; with none, Pending and Todo tasks | todo | |
-| WP1.2 | Implement in `dailyReport.ts` with unit tests (In progress only; fallback to Pending + Todo; none at all) | todo | |
-| WP1.3 | Show the picked tasks in ReportDialog, editable; e2e test | todo | |
-
-```mermaid
-flowchart LR
-    WP1_1["WP1.1 · Spec"] --> WP1_2["WP1.2 · Logic + tests"] --> WP1_3["WP1.3 · Dialog + e2e"]
-
-    %% status:start
-    classDef todo fill:#eceff1,stroke:#90a4ae,color:#263238
-    classDef doing fill:#bbdefb,stroke:#1e88e5,color:#0d47a1
-    classDef blocked fill:#ffcdd2,stroke:#e53935,color:#b71c1c
-    classDef done fill:#c8e6c9,stroke:#43a047,color:#1b5e20
-    classDef dropped fill:#f5f5f5,stroke:#9e9e9e,color:#757575,stroke-dasharray:4 3
-    class WP1_1,WP1_2,WP1_3 todo
     %% status:end
 ```
 

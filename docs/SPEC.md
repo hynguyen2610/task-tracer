@@ -277,6 +277,9 @@ are left out.
   the due date and the consumed (tracked) time are not in the report.
 - An empty section shows `None`.
 
+- **Next Planned tasks** is filled from the task list each time the report
+  opens (8.6); it can still be edited before copying.
+
 ### 8.3 Email text
 
 The dialog has fields for greeting, intro, next planned tasks, issues,
@@ -325,6 +328,21 @@ ABC- https://yourcompany.atlassian.net/browse/{id}
 - Lines that aren't a valid rule are listed under the field and ignored.
   Saved with the other fields. Empty by default: no links.
 - Links in the preview don't open, so the app isn't navigated away.
+
+### 8.6 Next Planned tasks from the task list
+
+When the report opens, **Next Planned tasks** is written from the task list,
+in list order, under the next weekday as heading (`Monday:` on Friday):
+
+- every task `In progress`, as `- Continue with <title>`;
+- if no task is `In progress`, every `Pending` and `Todo` task instead, as
+  `- <title>`;
+- if there is neither, the text saved last time is kept (with its weekday
+  heading moved to the next weekday).
+
+The text stays editable; edits are saved but replaced the next time the
+report opens while such tasks exist. Ticket ids in titles become links as
+anywhere else in the report (8.5).
 
 ## 9. Statistics
 

@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type { Task } from "../types";
-import { buildReportHtml, buildReportText, DEFAULT_REPORT_SETTINGS, nextWeekday, withNextWeekday } from "./dailyReport";
+import {
+  buildReportHtml,
+  buildReportText,
+  DEFAULT_REPORT_SETTINGS,
+  nextWeekday,
+  plannedFromTasks,
+  withNextWeekday,
+} from "./dailyReport";
 
 // November 2026: Mon 9, Tue 10, Wed 11, Thu 12, Fri 13, Sat 14, Sun 15, Mon 16.
 const nov = (day: number) => new Date(2026, 10, day, 15, 30);
@@ -71,5 +78,27 @@ describe("task lines", () => {
   it("show a dash without an ETA", () => {
     const text = buildReportText(DEFAULT_REPORT_SETTINGS, [task({ etaHours: null })], nov(11));
     expect(text).toContain("      - ETA : -\n");
+  });
+});
+
+describe("plannedFromTasks", () => {
+  const t = (id: number, title: string, status: Task["status"]): Task => ({
+    id, title, status, totalSeconds: 0, isRunning: false, priority: "Normal", statusNote: null,
+    startedAt: null, lastWorkedAt: null, etaHours: null, dueAt: null,
+  });
+
+  it("lists the In progress tasks under the next weekday, in list order", () => {
+    const tasks = [t(1, "A", "Todo"), t(2, "B", "In progress"), t(3, "C", "Pending"), t(4, "D", "In progress")];
+    expect(plannedFromTasks(tasks, nov(13))).toBe("Monday:\n- Continue with B\n- Continue with D");
+  });
+
+  it("falls back to Pending and Todo tasks when none is In progress", () => {
+    const tasks = [t(1, "A", "Todo"), t(2, "B", "Done"), t(3, "C", "Pending"), t(4, "D", "Canceled")];
+    expect(plannedFromTasks(tasks, nov(11))).toBe("Thursday:\n- A\n- C");
+  });
+
+  it("is null when no task is open, so the saved text stays", () => {
+    expect(plannedFromTasks([t(1, "A", "Done"), t(2, "B", "Canceled")], nov(11))).toBeNull();
+    expect(plannedFromTasks([], nov(11))).toBeNull();
   });
 });

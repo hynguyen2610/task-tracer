@@ -88,6 +88,22 @@ export function withNextWeekday(nextPlanned: string, today: Date): string {
   );
 }
 
+/**
+ * "Next Planned tasks" filled from the task list (docs/SPEC.md 8.6): the
+ * next weekday as heading, then every In progress task ("Continue with
+ * <title>"); with none In progress, every Pending and Todo task. Keeps list
+ * order. Null when there is no such task, so the saved text is used.
+ */
+export function plannedFromTasks(tasks: Task[], today: Date): string | null {
+  const inProgress = tasks.filter((t) => t.status === "In progress");
+  const items =
+    inProgress.length > 0
+      ? inProgress.map((t) => `- Continue with ${t.title}`)
+      : tasks.filter((t) => t.status === "Pending" || t.status === "Todo").map((t) => `- ${t.title}`);
+  if (items.length === 0) return null;
+  return [`${WEEKDAYS[nextWeekday(today).getDay()]}:`, ...items].join("\n");
+}
+
 /** 6 Nov 2026 -> "06 Nov" */
 export function formatReportDate(date: Date): string {
   return new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short" }).format(date);

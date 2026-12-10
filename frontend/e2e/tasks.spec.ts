@@ -605,7 +605,8 @@ test("links ticket ids in the daily report", async ({ page }) => {
   await page.getByRole("button", { name: "Daily report" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel(/Ticket links/).fill(`${prefix} https://jira.example.com/browse/{id}`);
-  const link = dialog.locator(".report-preview a", { hasText: key });
+  // The task line and the next-day plan (SPEC 8.6) both link the id.
+  const link = dialog.locator(".report-preview a", { hasText: key }).first();
   await expect(link).toHaveAttribute("href", `https://jira.example.com/browse/${key}`);
   await expect(dialog.locator(".report-preview")).toContainText(`Task #${key}: Analyze the mapping`);
 
@@ -616,6 +617,25 @@ test("links ticket ids in the daily report", async ({ page }) => {
   await dialog.getByLabel(/Ticket links/).fill("not a rule");
   await expect(dialog.getByRole("alert")).toContainText("not a rule");
   await dialog.getByLabel(/Ticket links/).fill("");
+});
+
+test("the next-day plan lists In progress tasks, else Pending and Todo", async ({ page }) => {
+  await addTask(page, uniqueTitle("Plan todo"));
+  const busy = uniqueTitle("Plan busy");
+  const row = await addTask(page, busy);
+
+  await page.getByRole("button", { name: "Daily report" }).click();
+  let dialog = page.getByRole("dialog");
+  // Nothing In progress yet: every Todo task is planned, the busy one included.
+  await expect(dialog.getByLabel(/Next planned/i)).toHaveValue(new RegExp(`^\\w+day:\\n(- .*\\n)*- ${busy}`, "m"));
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+
+  await row.locator("select").selectOption("In progress");
+  await page.getByRole("button", { name: "Daily report" }).click();
+  dialog = page.getByRole("dialog");
+  await expect(dialog.getByLabel(/Next planned/i)).toHaveValue(new RegExp(`^\\w+day:\\n- Continue with ${busy}$`));
+  await expect(dialog.locator(".report-preview")).toContainText(`Continue with ${busy}`);
 });
 
 test.describe("backup", () => {
